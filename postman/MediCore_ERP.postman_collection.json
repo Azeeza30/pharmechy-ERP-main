@@ -1,0 +1,568 @@
+{
+  "info": {
+    "name": "MediCore ERP API",
+    "description": "Complete API reference for MediCore ERP — Cloud-Based Medicine Management System",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "authToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.data && jsonData.data.token) {",
+                  "    pm.collectionVariables.set('authToken', jsonData.data.token);",
+                  "    console.log('Token saved:', jsonData.data.token.substring(0, 20) + '...');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@medicore.com\",\n  \"password\": \"Admin123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login (Staff)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.data && jsonData.data.token) {",
+                  "    pm.collectionVariables.set('authToken', jsonData.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sarah@medicore.com\",\n  \"password\": \"Staff123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login (Supplier)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.data && jsonData.data.token) {",
+                  "    pm.collectionVariables.set('authToken', jsonData.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"supplier@pharma.com\",\n  \"password\": \"Supplier123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/auth/logout", "host": ["{{baseUrl}}"], "path": ["auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medicines",
+      "item": [
+        {
+          "name": "List Medicines",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/medicines?page=1&limit=10&search=&category=&sort=name&order=asc",
+              "host": ["{{baseUrl}}"],
+              "path": ["medicines"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "" },
+                { "key": "category", "value": "" },
+                { "key": "sort", "value": "name" },
+                { "key": "order", "value": "asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Medicine Stats",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/medicines/stats", "host": ["{{baseUrl}}"], "path": ["medicines", "stats"] }
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/medicines/categories", "host": ["{{baseUrl}}"], "path": ["medicines", "categories"] }
+          }
+        },
+        {
+          "name": "Get Single Medicine",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/medicines/1", "host": ["{{baseUrl}}"], "path": ["medicines", "1"] }
+          }
+        },
+        {
+          "name": "Create Medicine",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ibuprofen 400mg\",\n  \"genericName\": \"Ibuprofen\",\n  \"sku\": \"SKU-IBU-NEW\",\n  \"category\": \"Pain Relief\",\n  \"dosageForm\": \"Tablet\",\n  \"strength\": \"400mg\",\n  \"unitPrice\": 8.99,\n  \"costPrice\": 4.50,\n  \"manufacturer\": \"Generic Pharma\",\n  \"description\": \"Non-steroidal anti-inflammatory drug\",\n  \"requiresPrescription\": false\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/medicines", "host": ["{{baseUrl}}"], "path": ["medicines"] }
+          }
+        },
+        {
+          "name": "Update Medicine",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitPrice\": 9.99,\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/medicines/1", "host": ["{{baseUrl}}"], "path": ["medicines", "1"] }
+          }
+        },
+        {
+          "name": "Delete Medicine",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/medicines/1", "host": ["{{baseUrl}}"], "path": ["medicines", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "List Inventory",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/inventory?status=&search=",
+              "host": ["{{baseUrl}}"],
+              "path": ["inventory"],
+              "query": [
+                { "key": "status", "value": "" },
+                { "key": "search", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Expiry Tracker",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/inventory/expiry-tracker", "host": ["{{baseUrl}}"], "path": ["inventory", "expiry-tracker"] }
+          }
+        },
+        {
+          "name": "Get Alerts",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/inventory/alerts", "host": ["{{baseUrl}}"], "path": ["inventory", "alerts"] }
+          }
+        },
+        {
+          "name": "Mark Alert as Read",
+          "request": {
+            "method": "PUT",
+            "url": { "raw": "{{baseUrl}}/inventory/alerts/1/read", "host": ["{{baseUrl}}"], "path": ["inventory", "alerts", "1", "read"] }
+          }
+        },
+        {
+          "name": "Update Inventory",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 100,\n  \"status\": \"IN_STOCK\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/inventory/1", "host": ["{{baseUrl}}"], "path": ["inventory", "1"] }
+          }
+        },
+        {
+          "name": "Dispose Batch",
+          "request": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/inventory/batch/1/dispose", "host": ["{{baseUrl}}"], "path": ["inventory", "batch", "1", "dispose"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "List Sales",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/sales?page=1&limit=10&startDate=&endDate=",
+              "host": ["{{baseUrl}}"],
+              "path": ["sales"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "startDate", "value": "" },
+                { "key": "endDate", "value": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Today's Sales",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/sales/today", "host": ["{{baseUrl}}"], "path": ["sales", "today"] }
+          }
+        },
+        {
+          "name": "Create Sale (POS)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"medicineId\": 1, \"quantity\": 2 },\n    { \"medicineId\": 3, \"quantity\": 1 }\n  ],\n  \"paymentMethod\": \"CASH\",\n  \"customerName\": \"John Doe\",\n  \"discount\": 5.00\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/sales", "host": ["{{baseUrl}}"], "path": ["sales"] }
+          }
+        },
+        {
+          "name": "Get Sale Details",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/sales/1", "host": ["{{baseUrl}}"], "path": ["sales", "1"] }
+          }
+        },
+        {
+          "name": "Get Receipt",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/sales/1/receipt", "host": ["{{baseUrl}}"], "path": ["sales", "1", "receipt"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Purchase Orders",
+      "item": [
+        {
+          "name": "List Purchases",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/purchases?status=",
+              "host": ["{{baseUrl}}"],
+              "path": ["purchases"],
+              "query": [{ "key": "status", "value": "" }]
+            }
+          }
+        },
+        {
+          "name": "Get Purchase Details",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/purchases/1", "host": ["{{baseUrl}}"], "path": ["purchases", "1"] }
+          }
+        },
+        {
+          "name": "Create Purchase Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"supplierId\": 1,\n  \"expectedDate\": \"2024-12-15\",\n  \"notes\": \"Urgent restock needed\",\n  \"items\": [\n    { \"medicineId\": 1, \"quantity\": 500, \"unitCost\": 12.50 },\n    { \"medicineId\": 2, \"quantity\": 200, \"unitCost\": 8.75 }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/purchases", "host": ["{{baseUrl}}"], "path": ["purchases"] }
+          }
+        },
+        {
+          "name": "Update Purchase Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SENT\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/purchases/1/status", "host": ["{{baseUrl}}"], "path": ["purchases", "1", "status"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "List Suppliers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/suppliers", "host": ["{{baseUrl}}"], "path": ["suppliers"] }
+          }
+        },
+        {
+          "name": "Get Supplier Details",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/suppliers/1", "host": ["{{baseUrl}}"], "path": ["suppliers", "1"] }
+          }
+        },
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"New Pharma Supplier\",\n  \"contactPerson\": \"Jane Smith\",\n  \"email\": \"jane@newpharma.com\",\n  \"phone\": \"+1-555-0199\",\n  \"address\": \"456 Medical Ave\",\n  \"city\": \"Boston\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/suppliers", "host": ["{{baseUrl}}"], "path": ["suppliers"] }
+          }
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+1-555-0200\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/suppliers/1", "host": ["{{baseUrl}}"], "path": ["suppliers", "1"] }
+          }
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/suppliers/1", "host": ["{{baseUrl}}"], "path": ["suppliers", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newstaff@medicore.com\",\n  \"password\": \"NewStaff123!\",\n  \"fullName\": \"New Staff Member\",\n  \"role\": \"STAFF\",\n  \"phone\": \"+1-555-0300\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/users", "host": ["{{baseUrl}}"], "path": ["users"] }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Updated Name\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/users/2", "host": ["{{baseUrl}}"], "path": ["users", "2"] }
+          }
+        },
+        {
+          "name": "Toggle User Active",
+          "request": {
+            "method": "PATCH",
+            "url": { "raw": "{{baseUrl}}/users/2/toggle-active", "host": ["{{baseUrl}}"], "path": ["users", "2", "toggle-active"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Dashboard KPIs",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/reports/dashboard", "host": ["{{baseUrl}}"], "path": ["reports", "dashboard"] }
+          }
+        },
+        {
+          "name": "Daily Sales Report",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/reports/daily-sales?startDate=2024-09-01&endDate=2024-10-30",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "daily-sales"],
+              "query": [
+                { "key": "startDate", "value": "2024-09-01" },
+                { "key": "endDate", "value": "2024-10-30" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Monthly Sales Report",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/reports/monthly-sales?year=2024",
+              "host": ["{{baseUrl}}"],
+              "path": ["reports", "monthly-sales"],
+              "query": [{ "key": "year", "value": "2024" }]
+            }
+          }
+        },
+        {
+          "name": "Stock Report",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/reports/stock", "host": ["{{baseUrl}}"], "path": ["reports", "stock"] }
+          }
+        },
+        {
+          "name": "Expired Medicines Report",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/reports/expired", "host": ["{{baseUrl}}"], "path": ["reports", "expired"] }
+          }
+        },
+        {
+          "name": "Supplier Purchases Report",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/reports/supplier-purchases", "host": ["{{baseUrl}}"], "path": ["reports", "supplier-purchases"] }
+          }
+        },
+        {
+          "name": "Export Report (CSV)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/reports/export/stock", "host": ["{{baseUrl}}"], "path": ["reports", "export", "stock"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Supplier Portal",
+      "item": [
+        {
+          "name": "My Orders (Supplier)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/supplier-portal/orders", "host": ["{{baseUrl}}"], "path": ["supplier-portal", "orders"] }
+          }
+        },
+        {
+          "name": "Get Order Details",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/supplier-portal/orders/1", "host": ["{{baseUrl}}"], "path": ["supplier-portal", "orders", "1"] }
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FULFILLED\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/supplier-portal/orders/1/status", "host": ["{{baseUrl}}"], "path": ["supplier-portal", "orders", "1", "status"] }
+          }
+        },
+        {
+          "name": "My Profile (Supplier)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/supplier-portal/profile", "host": ["{{baseUrl}}"], "path": ["supplier-portal", "profile"] }
+          }
+        }
+      ]
+    }
+  ]
+}
